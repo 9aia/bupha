@@ -16,13 +16,17 @@
 # `~/.config/bupha/bundles/gha-runner.toml` is unused; the runner
 # reads its own config file, see runner.example.toml).
 name: gha-runner
-version: "0.1.0"
+version: "0.1.1"
 type: bupha
 description: >-
   Self-hosted GitHub Actions runner — registers with one repo and
   executes runs-on: [self-hosted, bupha] jobs via the broker
   protocol, in-process under tamias-driver-bupha.
 
+# Services use `restart: always`: earlyoom SIGTERMs daemons under memory
+# pressure; a handled SIGTERM exits 0, which `on-failure` treats as a
+# clean stop and the unit stays dead (I-015). `always` restarts on any
+# exit; systemd rate-limiting still bounds crash loops.
 provider:
   name: bupha
   services:
@@ -36,5 +40,5 @@ provider:
       exec: >-
         ~/.local/share/tamias/drivers/tamias-driver-bupha cli gha-runner ~/.config/bupha/gha-runner.toml
       workdir: "~"
-      restart: on-failure
+      restart: always
   verbs: [logs, health]

@@ -3,7 +3,7 @@
 # the bundle's main.yaml is a complete campaign (ingress webhook node
 # included — see below).
 name: ci-ingress
-version: "0.3.10"
+version: "0.3.11"
 # `peregrin-bundle` routes install/deploy/uninstall through
 # `tamias-driver-peregrin` (capabilities: types ["peregrin-bundle"]).
 type: peregrin-bundle
@@ -23,6 +23,10 @@ description: >-
 # only generates a second ingress node when hooks[] names github
 # repos, which would double-deliver every push. Same pattern as
 # docs-deploy.
+# Services use `restart: always`: earlyoom SIGTERMs daemons under memory
+# pressure; a handled SIGTERM exits 0, which `on-failure` treats as a
+# clean stop and the unit stays dead (I-015). `always` restarts on any
+# exit; systemd rate-limiting still bounds crash loops.
 provider:
   # SHARED provider identity (T8-7) — see ci-gate's tamias.yaml: every
   # `peregrin-bundle` declares `provider.name: peregrin` so all their
@@ -53,7 +57,7 @@ provider:
       # cuora-first; the file doubles as the chain's last leg.
       env_file: "~/.config/peregrin/env"
       workdir: "~"
-      restart: on-failure
+      restart: always
     # The shared entity hub (`peregrin-hub`, payload bin from the
     # peregrin pack) — the `/api/entities` surface `config.api_url`
     # points at. Its sqlite outbox is what makes webhook→ci-job
@@ -80,7 +84,7 @@ provider:
       exec: ~/.local/bin/peregrin-hub
       env_file: "~/.config/peregrin/env"
       workdir: "~"
-      restart: on-failure
+      restart: always
   ingress:
     # Declarative only — forge-hook registration is the deploy
     # driver's job and stays an operator step; no hooks[] are
