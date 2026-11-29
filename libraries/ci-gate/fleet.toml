@@ -426,11 +426,6 @@ retry = 3
 # campaign) preferred, ci.sh fallback.
 
 [[repo]]
-name = "handl-lang/automation"
-dir = "~/GitHub/handl-lang/automation"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
 name = "handl-lang/discovery"
 dir = "/home/luis/GitHub/handl-lang/discovery"
 secret_env = "BUPHA_WEBHOOK_SECRET"
@@ -461,43 +456,43 @@ dir = "~/GitHub/handl-lang/engine"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/engine-compile-cuda"
-dir = "/home/luis/GitHub/handl-lang/engine-compile-cuda"
+name = "handl-lang/tool-compile-cuda"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-cuda"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/engine-compile-dot"
-dir = "/home/luis/GitHub/handl-lang/engine-compile-dot"
+name = "handl-lang/tool-compile-dot"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-dot"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/engine-compile-handl"
-dir = "/home/luis/GitHub/handl-lang/engine-compile-handl"
+name = "handl-lang/tool-compile-handl"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-handl"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/engine-compile-js"
-dir = "/home/luis/GitHub/handl-lang/engine-compile-js"
+name = "handl-lang/tool-compile-js"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-js"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/engine-compile-llvm"
-dir = "/home/luis/GitHub/handl-lang/engine-compile-llvm"
+name = "handl-lang/tool-compile-llvm"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-llvm"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/engine-compile-sexp"
-dir = "/home/luis/GitHub/handl-lang/engine-compile-sexp"
+name = "handl-lang/tool-compile-sexp"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-sexp"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/engine-compile-term"
-dir = "/home/luis/GitHub/handl-lang/engine-compile-term"
+name = "handl-lang/tool-compile-term"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-term"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/engine-compile-triton"
-dir = "/home/luis/GitHub/handl-lang/engine-compile-triton"
+name = "handl-lang/tool-compile-triton"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-triton"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
@@ -506,68 +501,68 @@ dir = "/home/luis/GitHub/handl-lang/engine-eqsat"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/engine-exec"
-dir = "~/GitHub/handl-lang/engine-exec"
+name = "handl-lang/exec"
+dir = "/home/luis/GitHub/handl-lang/exec"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_EXEC"
 
 [[repo]]
-name = "handl-lang/engine-exec-bytecode"
-dir = "~/GitHub/handl-lang/engine-exec-bytecode"
+name = "handl-lang/exec-bytecode"
+dir = "/home/luis/GitHub/handl-lang/exec-bytecode"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_EXEC_BYTECODE"
 
 [[repo]]
-name = "handl-lang/engine-exec-tree-walk"
-dir = "~/GitHub/handl-lang/engine-exec-tree-walk"
+name = "handl-lang/exec-tree-walk"
+dir = "/home/luis/GitHub/handl-lang/exec-tree-walk"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_EXEC_TREE_WALK"
 
 [[repo]]
-name = "handl-lang/engine-fmt"
-dir = "~/GitHub/handl-lang/engine-fmt"
+name = "handl-lang/tool-fmt"
+dir = "/home/luis/GitHub/handl-lang/tool-fmt"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_FMT"
 
 [[repo]]
-name = "handl-lang/engine-lex"
-dir = "~/GitHub/handl-lang/engine-lex"
+name = "handl-lang/tool-lex"
+dir = "/home/luis/GitHub/handl-lang/tool-lex"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_LEX"
 
 [[repo]]
-name = "handl-lang/engine-lex-pattern"
-dir = "~/GitHub/handl-lang/engine-lex-pattern"
+name = "handl-lang/tool-lex-pattern"
+dir = "/home/luis/GitHub/handl-lang/tool-lex-pattern"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_LEX_PATTERN"
 
 [[repo]]
-name = "handl-lang/engine-parse"
-dir = "~/GitHub/handl-lang/engine-parse"
+name = "handl-lang/tool-parse"
+dir = "/home/luis/GitHub/handl-lang/tool-parse"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_PARSE"
 
 [[repo]]
-name = "handl-lang/engine-parse-pratt"
-dir = "~/GitHub/handl-lang/engine-parse-pratt"
+name = "handl-lang/tool-parse-pratt"
+dir = "/home/luis/GitHub/handl-lang/tool-parse-pratt"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_PARSE_PRATT"
 
 [[repo]]
-name = "handl-lang/engine-test"
-dir = "~/GitHub/handl-lang/engine-test"
+name = "handl-lang/tool-test"
+dir = "/home/luis/GitHub/handl-lang/tool-test"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_TEST"
 
 [[repo]]
-name = "handl-lang/engine-transform"
-dir = "~/GitHub/handl-lang/engine-transform"
+name = "handl-lang/tool-transform"
+dir = "/home/luis/GitHub/handl-lang/tool-transform"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_TRANSFORM"
 
 [[repo]]
-name = "handl-lang/engine-transform-rewrite"
-dir = "~/GitHub/handl-lang/engine-transform-rewrite"
+name = "handl-lang/tool-transform-rewrite"
+dir = "/home/luis/GitHub/handl-lang/tool-transform-rewrite"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_TRANSFORM_REWRITE"
 
 [[repo]]
-name = "handl-lang/engine-typecheck"
-dir = "~/GitHub/handl-lang/engine-typecheck"
+name = "handl-lang/tool-typecheck"
+dir = "/home/luis/GitHub/handl-lang/tool-typecheck"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_TYPECHECK"
 
 [[repo]]
-name = "handl-lang/engine-typecheck-nbe"
-dir = "~/GitHub/handl-lang/engine-typecheck-nbe"
+name = "handl-lang/tool-typecheck-nbe"
+dir = "/home/luis/GitHub/handl-lang/tool-typecheck-nbe"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_TYPECHECK_NBE"
 
 [[repo]]
@@ -606,8 +601,8 @@ dir = "~/GitHub/handl-lang/ext-plugin"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/ext-sdkgen"
-dir = "~/GitHub/handl-lang/ext-sdkgen"
+name = "handl-lang/ext-codegen"
+dir = "/home/luis/GitHub/handl-lang/ext-codegen"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
@@ -656,26 +651,6 @@ secret_env = "BUPHA_WEBHOOK_SECRET"
 [[repo]]
 name = "handl-lang/kit-discovery"
 dir = "/home/luis/GitHub/handl-lang/kit-discovery"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
-name = "handl-lang/kit-eqsat"
-dir = "/home/luis/GitHub/handl-lang/kit-eqsat"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
-name = "handl-lang/kit-host-tensor"
-dir = "/home/luis/GitHub/handl-lang/kit-host-tensor"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
-name = "handl-lang/kit-kernel-ir"
-dir = "/home/luis/GitHub/handl-lang/kit-kernel-ir"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
-name = "handl-lang/kit-onnx"
-dir = "/home/luis/GitHub/handl-lang/kit-onnx"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
@@ -739,8 +714,8 @@ dir = "/home/luis/GitHub/handl-lang/lib-triton-qgemv"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/mlopt-product"
-dir = "/home/luis/GitHub/handl-lang/mlopt-product"
+name = "handl-lang/kit-product"
+dir = "/home/luis/GitHub/handl-lang/kit-product"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
@@ -780,8 +755,8 @@ dir = "~/GitHub/handl-lang/host-lsp"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/host-tensor"
-dir = "~/GitHub/handl-lang/host-tensor"
+name = "handl-lang/lib-tensor-native"
+dir = "/home/luis/GitHub/handl-lang/lib-tensor-native"
 secret_env = "BUPHA_WH_HANDL_LANG_HOST_TENSOR"
 
 [[repo]]
@@ -803,18 +778,8 @@ dir = "~/GitHub/handl-lang/kernelopt"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/kit-data-prelude"
-dir = "~/GitHub/handl-lang/kit-data-prelude"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
 name = "handl-lang/kit-pkg"
 dir = "~/GitHub/handl-lang/kit-pkg"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
-name = "handl-lang/kit-prelude-lang"
-dir = "~/GitHub/handl-lang/kit-prelude-lang"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
@@ -933,19 +898,9 @@ dir = "~/GitHub/handl-lang/lib-fetch-js"
 secret_env = "BUPHA_WH_HANDL_LANG_LIB_FETCH_JS"
 
 [[repo]]
-name = "handl-lang/lib-fs"
-dir = "~/GitHub/handl-lang/lib-fs"
-secret_env = "BUPHA_WH_HANDL_LANG_LIB_FS"
-
-[[repo]]
 name = "handl-lang/lib-gh"
 dir = "~/GitHub/handl-lang/lib-gh"
 secret_env = "BUPHA_WH_HANDL_LANG_LIB_GH"
-
-[[repo]]
-name = "handl-lang/lib-grade"
-dir = "~/GitHub/handl-lang/lib-grade"
-secret_env = "BUPHA_WH_HANDL_LANG_LIB_GRADE"
 
 [[repo]]
 name = "handl-lang/lib-hello"
@@ -978,8 +933,8 @@ dir = "~/GitHub/handl-lang/lib-ip"
 secret_env = "BUPHA_WH_HANDL_LANG_LIB_IP"
 
 [[repo]]
-name = "handl-lang/lib-ip-c"
-dir = "~/GitHub/handl-lang/lib-ip-c"
+name = "handl-lang/lib-ip-native"
+dir = "/home/luis/GitHub/handl-lang/lib-ip-native"
 secret_env = "BUPHA_WH_HANDL_LANG_LIB_IP_C"
 
 [[repo]]
@@ -1298,44 +1253,14 @@ cancel_running = true
 cmd = "bash scripts/ci.sh"
 
 [[repo]]
-name = "handl-lang/engine-exec-cranelift"
-dir = "/home/luis/GitHub/handl-lang/engine-exec-cranelift"
+name = "handl-lang/exec-cranelift"
+dir = "/home/luis/GitHub/handl-lang/exec-cranelift"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_EXEC_CRANELIFT"
 
 [[repo]]
-name = "handl-lang/engine-lint"
-dir = "/home/luis/GitHub/handl-lang/engine-lint"
+name = "handl-lang/tool-lint"
+dir = "/home/luis/GitHub/handl-lang/tool-lint"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_LINT"
-
-[[repo]]
-name = "handl-lang/kit-core"
-dir = "/home/luis/GitHub/handl-lang/kit-core"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
-name = "handl-lang/kit-ffi"
-dir = "/home/luis/GitHub/handl-lang/kit-ffi"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
-name = "handl-lang/kit-lang"
-dir = "/home/luis/GitHub/handl-lang/kit-lang"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
-name = "handl-lang/kit-prelude"
-dir = "/home/luis/GitHub/handl-lang/kit-prelude"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
-name = "handl-lang/kit-server"
-dir = "/home/luis/GitHub/handl-lang/kit-server"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
-name = "handl-lang/kit-stdlib"
-dir = "/home/luis/GitHub/handl-lang/kit-stdlib"
-secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
 name = "handl-lang/kit-test"
@@ -1437,73 +1362,43 @@ dir = "/home/luis/GitHub/handl-lang/slidev-theme-handl"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/source-onnx"
-dir = "/home/luis/GitHub/handl-lang/source-onnx"
-secret_env = "BUPHA_WEBHOOK_SECRET"
-
-[[repo]]
 name = "handl-lang/test"
 dir = "/home/luis/GitHub/handl-lang/test"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/tool-sdkgen-c"
-dir = "/home/luis/GitHub/handl-lang/tool-sdkgen-c"
+name = "handl-lang/tool-codegen-c"
+dir = "/home/luis/GitHub/handl-lang/tool-codegen-c"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/tool-sdkgen-cli"
-dir = "/home/luis/GitHub/handl-lang/tool-sdkgen-cli"
+name = "handl-lang/tool-codegen-cli"
+dir = "/home/luis/GitHub/handl-lang/tool-codegen-cli"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/tool-sdkgen-file"
-dir = "/home/luis/GitHub/handl-lang/tool-sdkgen-file"
+name = "handl-lang/tool-codegen-file"
+dir = "/home/luis/GitHub/handl-lang/tool-codegen-file"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/tool-sdkgen-python"
-dir = "/home/luis/GitHub/handl-lang/tool-sdkgen-python"
+name = "handl-lang/tool-codegen-python"
+dir = "/home/luis/GitHub/handl-lang/tool-codegen-python"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/tool-sdkgen-webidl"
-dir = "/home/luis/GitHub/handl-lang/tool-sdkgen-webidl"
+name = "handl-lang/tool-codegen-webidl"
+dir = "/home/luis/GitHub/handl-lang/tool-codegen-webidl"
 secret_env = "BUPHA_WEBHOOK_SECRET"
 
 [[repo]]
-name = "handl-lang/engine-sdkgen-c"
-dir = "/home/luis/GitHub/handl-lang/engine-codegen-c"
-secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_SDKGEN_C"
-
-[[repo]]
-name = "handl-lang/engine-sdkgen-cli"
-dir = "/home/luis/GitHub/handl-lang/engine-codegen-cli"
-secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_SDKGEN_CLI"
-
-[[repo]]
-name = "handl-lang/engine-sdkgen-file"
-dir = "/home/luis/GitHub/handl-lang/engine-codegen-file"
-secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_SDKGEN_FILE"
-
-[[repo]]
-name = "handl-lang/engine-sdkgen-python"
-dir = "/home/luis/GitHub/handl-lang/engine-codegen-python"
-secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_SDKGEN_PYTHON"
-
-[[repo]]
-name = "handl-lang/engine-sdkgen-webidl"
-dir = "/home/luis/GitHub/handl-lang/engine-codegen-webidl"
-secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_SDKGEN_WEBIDL"
-
-[[repo]]
-name = "handl-lang/engine-typecheck-handl"
-dir = "/home/luis/GitHub/handl-lang/engine-typecheck-handl"
+name = "handl-lang/tool-typecheck-handl"
+dir = "/home/luis/GitHub/handl-lang/tool-typecheck-handl"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_TYPECHECK_HANDL"
 
 [[repo]]
-name = "handl-lang/engine-watch"
-dir = "/home/luis/GitHub/handl-lang/engine-watch"
+name = "handl-lang/tool-watch"
+dir = "/home/luis/GitHub/handl-lang/tool-watch"
 secret_env = "BUPHA_WH_HANDL_LANG_ENGINE_WATCH"
 
 [[repo]]
@@ -1542,8 +1437,8 @@ dir = "/home/luis/GitHub/handl-lang/lib-http-ratelimit"
 secret_env = "BUPHA_WH_HANDL_LANG_LIB_HTTP_RATELIMIT"
 
 [[repo]]
-name = "handl-lang/lib-http-route"
-dir = "/home/luis/GitHub/handl-lang/lib-http-route"
+name = "handl-lang/lib-http-router"
+dir = "/home/luis/GitHub/handl-lang/lib-http-router"
 secret_env = "BUPHA_WH_HANDL_LANG_LIB_HTTP_ROUTE"
 
 [[repo]]

@@ -343,8 +343,6 @@ nodes:
       secret_env: BUPHA_WH_9AIA_GITHUB
     - name: 9aia/physal
       secret_env: BUPHA_WH_9AIA_PHYSAL
-    - name: handl-lang/automation
-      secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/discovery
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/discoverykit
@@ -355,49 +353,49 @@ nodes:
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/engine
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/engine-compile-cuda
+    - name: handl-lang/tool-compile-cuda
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/engine-compile-dot
+    - name: handl-lang/tool-compile-dot
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/engine-compile-handl
+    - name: handl-lang/tool-compile-handl
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/engine-compile-js
+    - name: handl-lang/tool-compile-js
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/engine-compile-llvm
+    - name: handl-lang/tool-compile-llvm
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/engine-compile-sexp
+    - name: handl-lang/tool-compile-sexp
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/engine-compile-term
+    - name: handl-lang/tool-compile-term
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/engine-compile-triton
+    - name: handl-lang/tool-compile-triton
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/engine-eqsat
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/engine-exec
+    - name: handl-lang/exec
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_EXEC
-    - name: handl-lang/engine-exec-bytecode
+    - name: handl-lang/exec-bytecode
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_EXEC_BYTECODE
-    - name: handl-lang/engine-exec-tree-walk
+    - name: handl-lang/exec-tree-walk
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_EXEC_TREE_WALK
-    - name: handl-lang/engine-fmt
+    - name: handl-lang/tool-fmt
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_FMT
-    - name: handl-lang/engine-lex
+    - name: handl-lang/tool-lex
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_LEX
-    - name: handl-lang/engine-lex-pattern
+    - name: handl-lang/tool-lex-pattern
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_LEX_PATTERN
-    - name: handl-lang/engine-parse
+    - name: handl-lang/tool-parse
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_PARSE
-    - name: handl-lang/engine-parse-pratt
+    - name: handl-lang/tool-parse-pratt
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_PARSE_PRATT
-    - name: handl-lang/engine-test
+    - name: handl-lang/tool-test
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_TEST
-    - name: handl-lang/engine-transform
+    - name: handl-lang/tool-transform
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_TRANSFORM
-    - name: handl-lang/engine-transform-rewrite
+    - name: handl-lang/tool-transform-rewrite
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_TRANSFORM_REWRITE
-    - name: handl-lang/engine-typecheck
+    - name: handl-lang/tool-typecheck
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_TYPECHECK
-    - name: handl-lang/engine-typecheck-nbe
+    - name: handl-lang/tool-typecheck-nbe
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_TYPECHECK_NBE
     - name: handl-lang/eqsat
       secret_env: BUPHA_WH_HANDL_LANG_EQSAT
@@ -413,7 +411,7 @@ nodes:
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/ext-plugin
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/ext-sdkgen
+    - name: handl-lang/ext-codegen
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/ext-test
       secret_env: BUPHA_WEBHOOK_SECRET
@@ -432,14 +430,6 @@ nodes:
     - name: handl-lang/kit-cuda
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/kit-discovery
-      secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-eqsat
-      secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-host-tensor
-      secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-kernel-ir
-      secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-onnx
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/kit-torch
       secret_env: BUPHA_WEBHOOK_SECRET
@@ -465,7 +455,7 @@ nodes:
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/lib-triton-qgemv
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/mlopt-product
+    - name: handl-lang/kit-product
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/research-mlopt
       secret_env: BUPHA_WH_HANDL_LANG_GRAPHOPT
@@ -475,17 +465,13 @@ nodes:
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/host-lsp
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/host-tensor
+    - name: handl-lang/lib-tensor-native
       secret_env: BUPHA_WH_HANDL_LANG_HOST_TENSOR
     - name: handl-lang/kernel
       secret_env: BUPHA_WH_HANDL_LANG_KERNEL
     - name: handl-lang/kernelopt
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-data-prelude
-      secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/kit-pkg
-      secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-prelude-lang
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/lib-archive
       secret_env: BUPHA_WH_HANDL_LANG_LIB_ARCHIVE
@@ -533,12 +519,8 @@ nodes:
       secret_env: BUPHA_WH_HANDL_LANG_LIB_FETCH_C
     - name: handl-lang/lib-fetch-js
       secret_env: BUPHA_WH_HANDL_LANG_LIB_FETCH_JS
-    - name: handl-lang/lib-fs
-      secret_env: BUPHA_WH_HANDL_LANG_LIB_FS
     - name: handl-lang/lib-gh
       secret_env: BUPHA_WH_HANDL_LANG_LIB_GH
-    - name: handl-lang/lib-grade
-      secret_env: BUPHA_WH_HANDL_LANG_LIB_GRADE
     - name: handl-lang/lib-hello
       secret_env: BUPHA_WH_HANDL_LANG_LIB_HELLO
     - name: handl-lang/lib-hex
@@ -551,7 +533,7 @@ nodes:
       secret_env: BUPHA_WH_HANDL_LANG_LIB_INTL_C
     - name: handl-lang/lib-ip
       secret_env: BUPHA_WH_HANDL_LANG_LIB_IP
-    - name: handl-lang/lib-ip-c
+    - name: handl-lang/lib-ip-native
       secret_env: BUPHA_WH_HANDL_LANG_LIB_IP_C
     - name: handl-lang/lib-js
       secret_env: BUPHA_WH_HANDL_LANG_LIB_JS
@@ -677,22 +659,10 @@ nodes:
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: luisfuturist/blog
       secret_env: BUPHA_WH_LUISFUTURIST_BLOG
-    - name: handl-lang/engine-exec-cranelift
+    - name: handl-lang/exec-cranelift
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_EXEC_CRANELIFT
-    - name: handl-lang/engine-lint
+    - name: handl-lang/tool-lint
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_LINT
-    - name: handl-lang/kit-core
-      secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-ffi
-      secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-lang
-      secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-prelude
-      secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-server
-      secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/kit-stdlib
-      secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/kit-test
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/lib-comb
@@ -729,19 +699,17 @@ nodes:
       secret_env: BUPHA_WH_HANDL_LANG_LIB_TEST
     - name: handl-lang/slidev-theme-handl
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/source-onnx
-      secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/test
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/tool-sdkgen-c
+    - name: handl-lang/tool-codegen-c
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/tool-sdkgen-cli
+    - name: handl-lang/tool-codegen-cli
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/tool-sdkgen-file
+    - name: handl-lang/tool-codegen-file
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/tool-sdkgen-python
+    - name: handl-lang/tool-codegen-python
       secret_env: BUPHA_WEBHOOK_SECRET
-    - name: handl-lang/tool-sdkgen-webidl
+    - name: handl-lang/tool-codegen-webidl
       secret_env: BUPHA_WEBHOOK_SECRET
 # --- routing: raw events → typed `{type}.{repo}.{ref}.{url}.{sha}` ---
 # The catch-all enqueues below don't need this, but per-repo enqueue
@@ -749,19 +717,9 @@ nodes:
 # `${event.type}` keeps push and pull_request kinds distinct;
 # `event.match.1` = clone_url, `event.match.2` = sha (same positions
 # for both — see ci.enqueue.pr for the PR ref convention).
-    - name: handl-lang/engine-sdkgen-c
-      secret_env: BUPHA_WH_HANDL_LANG_ENGINE_SDKGEN_C
-    - name: handl-lang/engine-sdkgen-cli
-      secret_env: BUPHA_WH_HANDL_LANG_ENGINE_SDKGEN_CLI
-    - name: handl-lang/engine-sdkgen-file
-      secret_env: BUPHA_WH_HANDL_LANG_ENGINE_SDKGEN_FILE
-    - name: handl-lang/engine-sdkgen-python
-      secret_env: BUPHA_WH_HANDL_LANG_ENGINE_SDKGEN_PYTHON
-    - name: handl-lang/engine-sdkgen-webidl
-      secret_env: BUPHA_WH_HANDL_LANG_ENGINE_SDKGEN_WEBIDL
-    - name: handl-lang/engine-typecheck-handl
+    - name: handl-lang/tool-typecheck-handl
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_TYPECHECK_HANDL
-    - name: handl-lang/engine-watch
+    - name: handl-lang/tool-watch
       secret_env: BUPHA_WH_HANDL_LANG_ENGINE_WATCH
     - name: handl-lang/kit-cli-app
       secret_env: BUPHA_WH_HANDL_LANG_KIT_CLI_APP
@@ -777,7 +735,7 @@ nodes:
       secret_env: BUPHA_WH_HANDL_LANG_LIB_HTTP_MIDDLEWARE
     - name: handl-lang/lib-http-ratelimit
       secret_env: BUPHA_WH_HANDL_LANG_LIB_HTTP_RATELIMIT
-    - name: handl-lang/lib-http-route
+    - name: handl-lang/lib-http-router
       secret_env: BUPHA_WH_HANDL_LANG_LIB_HTTP_ROUTE
     - name: handl-lang/lib-http-static
       secret_env: BUPHA_WH_HANDL_LANG_LIB_HTTP_STATIC
