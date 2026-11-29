@@ -73,6 +73,7 @@ capabilities:
     - BUPHA_WH_9AIA_PACHIRA
     - BUPHA_WH_9AIA_PAVO
     - BUPHA_WH_9AIA_PEREGRIN
+    - BUPHA_WH_9AIA_PHYSAL
     - BUPHA_WH_9AIA_PROJECT
     - BUPHA_WH_9AIA_SCARAB
     - BUPHA_WH_9AIA_SEPIA
@@ -319,6 +320,8 @@ nodes:
       secret_env: BUPHA_WH_9AIA_GITHUB_IO
     - name: 9aia/.github
       secret_env: BUPHA_WH_9AIA_GITHUB
+    - name: 9aia/physal
+      secret_env: BUPHA_WH_9AIA_PHYSAL
     - name: handl-lang/automation
       secret_env: BUPHA_WEBHOOK_SECRET
     - name: handl-lang/discovery

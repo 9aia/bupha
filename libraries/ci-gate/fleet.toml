@@ -410,6 +410,20 @@ kind = "shell"
 token_env = "BUPHA_TOKEN"
 cancel_running = true
 cmd = "bash scripts/ci.sh"
+# Remaining 9aia clones onboarded to the gate — each carries
+# scripts/ci.sh (real check floor + the 9aia-standard conformance
+# leg). Webhook secrets resolve cuora-first as
+# cuora://bupha/<secret_env>; repos whose secret/hook isn't
+# provisioned yet simply never see verified deliveries.
+
+[[repo]]
+name = "9aia/physal"
+dir = "~/GitHub/9aia/workspace/repos/physal"
+branch = "refs/heads/main"
+secret_env = "BUPHA_WH_9AIA_PHYSAL"
+retry = 3
+# Runner: fleet default — workflows/gate.yaml (peregrin
+# campaign) preferred, ci.sh fallback.
 
 [[repo]]
 name = "handl-lang/automation"
