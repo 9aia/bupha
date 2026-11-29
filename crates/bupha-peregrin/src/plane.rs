@@ -13,7 +13,7 @@ use bupha_plane::{CiJobPlane, WatchedRepo};
 /// registry like any other plane:
 ///
 /// ```ignore
-/// let plane = bupha_peregrin::ci_job_plane(labels, watched);
+/// let plane = bupha_peregrin::ci_job_plane(labels, watched, feed);
 /// state.with_kind(plane.clone()); // Arc<CiJobPlane> → Arc<dyn EntityPlane>
 /// ```
 ///
@@ -24,8 +24,19 @@ use bupha_plane::{CiJobPlane, WatchedRepo};
 /// `watched` is the fleet-resolved spec list — when non-empty the
 /// plane normalizes ci-job indexDocs against it at create (P-002's
 /// "resolved at ingest", sourced from the same `Config::watched()`
-/// the worker execs against).
+/// the worker execs against). `feed` is the node's substrate event
+/// feed (`state.feed.substrate()`) — every index mutation broadcasts
+/// a `ci-job` diff so the hub projection stays live (T-079).
 #[must_use]
-pub fn ci_job_plane(labels: Vec<String>, watched: Vec<WatchedRepo>) -> Arc<CiJobPlane> {
-    Arc::new(CiJobPlane::new().with_labels(labels).with_watched(watched))
+pub fn ci_job_plane(
+    labels: Vec<String>,
+    watched: Vec<WatchedRepo>,
+    feed: hypha_http::EventFeed,
+) -> Arc<CiJobPlane> {
+    Arc::new(
+        CiJobPlane::new()
+            .with_labels(labels)
+            .with_watched(watched)
+            .with_feed(feed),
+    )
 }

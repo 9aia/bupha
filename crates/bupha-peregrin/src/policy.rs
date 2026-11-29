@@ -18,8 +18,9 @@
 
 use std::sync::Arc;
 
-use hypha_sync::kind::KindPolicy;
+use hypha_sync::kind::{IndexColumns, KindPolicy};
 use hypha_sync::{KindPolicies, OpKind};
+use serde_json::Value;
 
 /// `kind="ci-job"` — bupha's CI-job entity (P-002, the
 /// bupha↔hypha/peregrin seam). See the module docs for the gating
@@ -33,6 +34,36 @@ impl KindPolicy for CiJobKindPolicy {
 
     fn owns_op(&self, op: &str) -> bool {
         op.starts_with("ci.")
+    }
+
+    fn diff_events(&self) -> &'static [&'static str] {
+        // `ci-job` index diffs — the plane emits `{"id","patch"}` on
+        // the substrate feed for every mutation (T-079), so the hub
+        // projects jobs live instead of only on the 5-minute resync.
+        // Without this a node dying <5min after `ci.enqueue` loses
+        // the job: the plane is in-memory and rehydrate reads the
+        // hub index, which never saw the create.
+        &["ci-job"]
+    }
+
+    fn columns(&self, raw: &Value) -> Option<IndexColumns> {
+        // Diff patches merge into `indexDoc` only — the envelope's
+        // top-level `locked`/`live`/`updatedAt` would stay stale
+        // between resyncs. Derive the columns from the indexDoc
+        // itself so a claim/complete diff reflects immediately:
+        // `state == "running"` is the plane's lock/live contract.
+        let doc = raw.get("indexDoc")?;
+        let state = doc.get("state")?.as_str()?;
+        let running = state == "running";
+        Some(IndexColumns {
+            locked: Some(running),
+            live: Some(running),
+            updated_at: doc
+                .get("updatedAt")
+                .and_then(Value::as_str)
+                .map(str::to_string),
+            ..IndexColumns::default()
+        })
     }
 
     fn op_kind(&self, op: &str) -> OpKind {
@@ -136,8 +167,33 @@ mod tests {
             raw: json!({"indexDoc": {"state": "running"}}),
         };
         assert!(policy.external_actor_id(&row).is_none());
-        assert!(policy.columns(&row.raw).is_none());
         assert!(policy.stream_path("ci:o/n:abc:1").is_none());
-        assert!(policy.diff_events().is_empty());
+    }
+
+    #[test]
+    fn diff_events_claim_ci_job() {
+        // T-079 — the plane emits `ci-job` index diffs on every
+        // mutation; the hub must project them live.
+        assert_eq!(CiJobKindPolicy.diff_events(), &["ci-job"]);
+    }
+
+    #[test]
+    fn columns_derive_lock_from_indexdoc_state() {
+        let policy = CiJobKindPolicy;
+        for (state, want) in [("running", true), ("pending", false), ("success", false)] {
+            let cols = policy
+                .columns(&json!({
+                    "locked": false,
+                    "live": false,
+                    "updatedAt": "stale",
+                    "indexDoc": {"state": state, "updatedAt": "fresh"},
+                }))
+                .unwrap();
+            assert_eq!(cols.locked, Some(want), "{state}");
+            assert_eq!(cols.live, Some(want), "{state}");
+            assert_eq!(cols.updated_at.as_deref(), Some("fresh"), "{state}");
+        }
+        // No indexDoc/state → generic extraction wins.
+        assert!(policy.columns(&json!({"id": "x"})).is_none());
     }
 }

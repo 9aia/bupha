@@ -27,7 +27,7 @@ use std::sync::{Arc, RwLock};
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use chrono::{DateTime, Utc};
-use hypha_http::{EntityContext, EntityPlane};
+use hypha_http::{EntityContext, EntityPlane, EventFeed};
 use serde_json::{json, Value};
 
 use crate::job::{CiJob, JobState, CI_JOB_KIND, DEFAULT_LEASE_SECS, MAX_ATTEMPTS, SNAPSHOT_FORMAT};
@@ -93,6 +93,13 @@ pub struct CiJobPlane {
     /// hand-built producers are unaffected).
     specs: Vec<WatchedRepo>,
     clock: Clock,
+    /// The substrate event feed every index mutation broadcasts a
+    /// `ci-job` diff on (T-079) — the hub's sync engine projects the
+    /// diff live instead of waiting out the resync interval, so a
+    /// node that dies seconds after `ci.enqueue` still rehydrates the
+    /// job. `EventFeed::new()` with no subscribers is a no-op, so the
+    /// default is harmless for tests and standalone planes.
+    feed: EventFeed,
 }
 
 impl Default for CiJobPlane {
@@ -109,6 +116,7 @@ impl CiJobPlane {
             labels: Vec::new(),
             specs: Vec::new(),
             clock: Arc::new(Utc::now),
+            feed: EventFeed::new(),
         }
     }
 
@@ -141,8 +149,46 @@ impl CiJobPlane {
         self
     }
 
+    /// Share the host's substrate feed so mutations reach `/api/events`
+    /// subscribers (the hub sync engine). Must be the SAME feed the
+    /// node's event route drains — `state.feed.substrate()`.
+    #[must_use]
+    pub fn with_feed(mut self, feed: EventFeed) -> Self {
+        self.feed = feed;
+        self
+    }
+
     fn now(&self) -> DateTime<Utc> {
         (self.clock)()
+    }
+
+    /// Broadcast `{"id","patch"}` on the `ci-job` feed event — the
+    /// name the hub's `CiJobKindPolicy::diff_events` claims. `patch`
+    /// is the job's full indexDoc; the projection merges it into the
+    /// stored row (a missing row refetches the whole entity doc).
+    fn emit_patch(&self, id: &str, patch: Value) {
+        self.feed
+            .emit(CI_JOB_KIND, json!({ "id": id, "patch": patch }));
+    }
+
+    /// Emit the current indexDoc for `id`. Call AFTER `transact`
+    /// returns — the read lock must not nest inside the write guard.
+    fn emit_diff(&self, id: &str) {
+        let Ok(inner) = self.inner.read() else {
+            return;
+        };
+        let Some(job) = inner.entities.get(id) else {
+            return;
+        };
+        let patch = job.to_index_doc();
+        drop(inner);
+        self.emit_patch(id, patch);
+    }
+
+    /// Emit the tombstone diff for a deleted entity — the hub drops
+    /// its projected row.
+    fn emit_delete(&self, id: &str) {
+        self.emit_patch(id, json!({ "deleted": true }));
     }
 
     /// Run `f` under the write lock after lazy-sweeping expired
@@ -155,8 +201,25 @@ impl CiJobPlane {
     ) -> Result<R, Fault> {
         let now = self.now();
         let mut inner = self.inner.write().map_err(|_| lock_err())?;
-        Self::sweep_expired(&mut inner, &now);
-        f(&mut inner, &now)
+        let swept = Self::sweep_expired(&mut inner, &now);
+        let result = f(&mut inner, &now);
+        // Sweep mutations are invisible to the op's own diff — emit
+        // them here, post-`f` so a same-id op emit (which lands after
+        // transact returns) still wins ordering.
+        let diffs: Vec<(String, Value)> = swept
+            .iter()
+            .filter_map(|id| {
+                inner
+                    .entities
+                    .get(id)
+                    .map(|j| (id.clone(), j.to_index_doc()))
+            })
+            .collect();
+        drop(inner);
+        for (id, patch) in diffs {
+            self.emit_patch(&id, patch);
+        }
+        result
     }
 
     /// Expired `running` leases → back to `pending` at lane *back* (a
@@ -165,13 +228,15 @@ impl CiJobPlane {
     /// partitioned worker's renew/complete still 409s. A job whose
     /// cancel was requested while its worker died lands `cancelled`,
     /// not re-queued — the operator's intent survives the crash.
-    fn sweep_expired(inner: &mut Inner, now: &DateTime<Utc>) {
+    /// Returns the ids it mutated (for diff emission).
+    fn sweep_expired(inner: &mut Inner, now: &DateTime<Utc>) -> Vec<String> {
         let expired: Vec<String> = inner
             .entities
             .values()
             .filter(|j| j.state == JobState::Running && lease_expired(j, now))
             .map(|j| j.id.clone())
             .collect();
+        let mut mutated = Vec::with_capacity(expired.len());
         for id in expired {
             let mut requeue_key = None;
             {
@@ -192,11 +257,13 @@ impl CiJobPlane {
                     job.enqueued_at = now_s;
                     requeue_key = Some(job.key.clone());
                 }
+                mutated.push(id.clone());
             }
             if let Some(key) = requeue_key {
                 lane_push_key(inner, &key, &id);
             }
         }
+        mutated
     }
 
     /// Fleet normalization (T-067): a create whose `key` matches a
@@ -256,13 +323,26 @@ impl CiJobPlane {
             return Vec::new();
         };
         let now = self.now();
-        Self::sweep_expired(&mut inner, &now);
+        let swept = Self::sweep_expired(&mut inner, &now);
+        let diffs: Vec<(String, Value)> = swept
+            .iter()
+            .filter_map(|id| {
+                inner
+                    .entities
+                    .get(id)
+                    .map(|j| (id.clone(), j.to_index_doc()))
+            })
+            .collect();
         let mut docs: Vec<Value> = inner.entities.values().map(entity_doc).collect();
         docs.sort_by(|a, b| {
             a.get("id")
                 .and_then(Value::as_str)
                 .cmp(&b.get("id").and_then(Value::as_str))
         });
+        drop(inner);
+        for (id, patch) in diffs {
+            self.emit_patch(&id, patch);
+        }
         docs
     }
 
@@ -282,7 +362,7 @@ impl CiJobPlane {
     /// Idempotent: an existing id returns the stored entity, no
     /// double-enqueue.
     fn create_job(&self, init: Value) -> Result<(StatusCode, Value), Fault> {
-        self.transact(|inner, now| {
+        let out = self.transact(|inner, now| {
             let now_s = now.to_rfc3339();
             let mut job = CiJob::from_index_doc(&init, &now_s)
                 .map_err(|e| fault(StatusCode::BAD_REQUEST, e))?;
@@ -373,11 +453,26 @@ impl CiJobPlane {
                     "superseded": superseded,
                 }),
             ))
-        })
+        });
+        // Diff every entity this create touched — the new job plus
+        // each lane-swept `superseded` one (their indexDocs changed).
+        if let Ok((_, body)) = &out {
+            if let Some(id) = body.get("id").and_then(Value::as_str) {
+                self.emit_diff(id);
+            }
+            if let Some(old) = body.get("superseded").and_then(Value::as_array) {
+                for s in old {
+                    if let Some(sid) = s.get("id").and_then(Value::as_str) {
+                        self.emit_diff(sid);
+                    }
+                }
+            }
+        }
+        out
     }
 
     fn delete_job(&self, id: &str, force: bool) -> Result<Value, Fault> {
-        self.transact(|inner, _| {
+        let out = self.transact(|inner, _| {
             let (terminal, key) = {
                 let Some(job) = inner.entities.get(id) else {
                     return Err(not_found(id));
@@ -395,7 +490,11 @@ impl CiJobPlane {
                 lane.retain(|x| x != id);
             }
             Ok(json!({ "ok": true, "id": id }))
-        })
+        });
+        if out.is_ok() {
+            self.emit_delete(id);
+        }
+        out
     }
 
     fn dispatch_op(&self, id: &str, op: &str, payload: Value) -> Result<Value, Fault> {
@@ -420,7 +519,7 @@ impl CiJobPlane {
     /// never supersedes). `pending` is an idempotent no-op; `running`
     /// conflicts.
     fn op_enqueue(&self, id: &str, payload: &Value) -> Result<Value, Fault> {
-        self.transact(|inner, now| {
+        let out = self.transact(|inner, now| {
             let now_s = now.to_rfc3339();
             let Some(job) = inner.entities.get_mut(id) else {
                 return Err(not_found(id));
@@ -457,7 +556,11 @@ impl CiJobPlane {
             let (key, doc) = (job.key.clone(), entity_doc(job));
             lane_push_key(inner, &key, id);
             Ok(doc)
-        })
+        });
+        if out.is_ok() {
+            self.emit_diff(id);
+        }
+        out
     }
 
     /// `ci.claim {worker, leaseSecs?}` — CAS `pending→running`:
@@ -465,7 +568,7 @@ impl CiJobPlane {
     /// label gate re-checks `runsOn` against this node's advertised
     /// capabilities (the campaign `runs_on_matches` precedent).
     fn op_claim(&self, id: &str, payload: &Value) -> Result<Value, Fault> {
-        self.transact(|inner, now| {
+        let out = self.transact(|inner, now| {
             let worker = payload_str(payload, "worker")
                 .filter(|w| !w.is_empty())
                 .ok_or_else(|| fault(StatusCode::BAD_REQUEST, "ci.claim requires 'worker'"))?
@@ -530,14 +633,18 @@ impl CiJobPlane {
                 "fence": fence,
                 "job": job.to_index_doc(),
             }))
-        })
+        });
+        if out.is_ok() {
+            self.emit_diff(id);
+        }
+        out
     }
 
     /// `ci.renew {worker, fence, leaseSecs?}` — extend the lease.
     /// Holder + fence mismatch = claim lost → 409; the worker aborts
     /// (`JobEnd::ClaimLost` path).
     fn op_renew(&self, id: &str, payload: &Value) -> Result<Value, Fault> {
-        self.transact(|inner, now| {
+        let out = self.transact(|inner, now| {
             let (worker, fence) = claim_auth(payload)?;
             let lease_secs = payload_u64(payload, "leaseSecs")
                 .or_else(|| payload_u64(payload, "lease_secs"))
@@ -554,7 +661,11 @@ impl CiJobPlane {
                 "fence": fence,
                 "leaseExpiresAt": expires,
             }))
-        })
+        });
+        if out.is_ok() {
+            self.emit_diff(id);
+        }
+        out
     }
 
     /// `ci.release {worker, fence, reason?}` — graceful
@@ -562,7 +673,7 @@ impl CiJobPlane {
     /// mid-run). A pending cancel request lands `cancelled` instead —
     /// the operator's intent isn't lost to a polite release.
     fn op_release(&self, id: &str, payload: &Value) -> Result<Value, Fault> {
-        self.transact(|inner, now| {
+        let out = self.transact(|inner, now| {
             let (worker, fence) = claim_auth(payload)?;
             let (key, requeue, state) = {
                 let Some(job) = inner.entities.get_mut(id) else {
@@ -588,7 +699,11 @@ impl CiJobPlane {
                 lane_push_key(inner, &key, id);
             }
             Ok(json!({ "ok": true, "state": state.as_str() }))
-        })
+        });
+        if out.is_ok() {
+            self.emit_diff(id);
+        }
+        out
     }
 
     /// `ci.complete {worker, fence, result, description?, logRef?}` —
@@ -598,7 +713,7 @@ impl CiJobPlane {
     /// `superseded`/`cancelled` never retry). Fence mismatch → 409,
     /// no state change.
     fn op_complete(&self, id: &str, payload: &Value) -> Result<Value, Fault> {
-        self.transact(|inner, now| {
+        let out = self.transact(|inner, now| {
             let (worker, fence) = claim_auth(payload)?;
             let result = payload_str(payload, "result")
                 .ok_or_else(|| fault(StatusCode::BAD_REQUEST, "ci.complete requires 'result'"))?;
@@ -660,7 +775,20 @@ impl CiJobPlane {
                 out["retry"] = retry;
             }
             Ok(out)
-        })
+        });
+        if let Ok(v) = &out {
+            self.emit_diff(id);
+            // A failure under maxAttempts spawns a retry entity —
+            // diff it too so the hub sees the new pending job now.
+            if let Some(rid) = v
+                .get("retry")
+                .and_then(|r| r.get("id"))
+                .and_then(Value::as_str)
+            {
+                self.emit_diff(rid);
+            }
+        }
+        out
     }
 
     /// `ci.cancel {reason?}` — `pending→cancelled` on the spot;
@@ -668,7 +796,7 @@ impl CiJobPlane {
     /// `locked` stays true — the worker's renew loop observes it and
     /// kills its child). Terminal = 200 no-op.
     fn op_cancel(&self, id: &str, payload: &Value) -> Result<Value, Fault> {
-        self.transact(|inner, now| {
+        let out = self.transact(|inner, now| {
             let reason = payload_str(payload, "reason");
             let Some(job) = inner.entities.get_mut(id) else {
                 return Err(not_found(id));
@@ -699,7 +827,15 @@ impl CiJobPlane {
                 })),
                 _ => unreachable!(),
             }
-        })
+        });
+        // `not_cancellable` is a no-op read — only real transitions
+        // (pending→cancelled, running→cancelRequested) changed state.
+        if let Ok(v) = &out {
+            if v.get("status").and_then(Value::as_str) != Some("not_cancellable") {
+                self.emit_diff(id);
+            }
+        }
+        out
     }
 
     /// `ci.status {queuePosition?}` — rich read: entity doc plus the
@@ -760,7 +896,7 @@ impl CiJobPlane {
     /// on this side of the wire — the campaign `paused` precedent);
     /// terminal states keep their outcome for audit.
     fn import_job(&self, body: Value) -> Result<Value, Fault> {
-        self.transact(|inner, now| {
+        let out = self.transact(|inner, now| {
             if body.get("format").and_then(Value::as_str) != Some(SNAPSHOT_FORMAT) {
                 return Err(fault(
                     StatusCode::BAD_REQUEST,
@@ -799,7 +935,13 @@ impl CiJobPlane {
                 "id": doc.get("id").and_then(Value::as_str).unwrap_or_default(),
                 "entity": doc,
             }))
-        })
+        });
+        if let Ok(v) = &out {
+            if let Some(id) = v.get("id").and_then(Value::as_str) {
+                self.emit_diff(id);
+            }
+        }
+        out
     }
 
     /// Rebuild plane state from entity-index docs — the hub's durable
@@ -822,6 +964,7 @@ impl CiJobPlane {
     #[must_use]
     pub fn rehydrate(&self, docs: impl IntoIterator<Item = Value>) -> RehydrateReport {
         let mut report = RehydrateReport::default();
+        let mut restored = Vec::new();
         let now = self.now();
         let Ok(mut inner) = self.inner.write() else {
             return report;
@@ -841,6 +984,7 @@ impl CiJobPlane {
                 report.skipped += 1;
                 continue;
             }
+            restored.push(job.id.clone());
             inner.entities.insert(job.id.clone(), job);
             report.inserted += 1;
         }
@@ -848,7 +992,7 @@ impl CiJobPlane {
         // on a pending cancel) BEFORE lanes rebuild — the requeued
         // jobs' fresh `enqueuedAt` then sorts them to lane back, same
         // as a runtime expiry.
-        Self::sweep_expired(&mut inner, &now);
+        let swept = Self::sweep_expired(&mut inner, &now);
         // Rebuild every lane from entity state — pending jobs ordered
         // by `enqueuedAt` then id. Rebuilding (rather than appending)
         // keeps order correct even when the plane wasn't empty.
@@ -871,6 +1015,15 @@ impl CiJobPlane {
                 .push_back(job.id.clone());
         }
         inner.lanes = lanes;
+        // Re-emit every restored/swept job's indexDoc — the hub's
+        // stored rows may predate the sweep (a `running` job whose
+        // lease lapsed during the node's downtime rehydrates as
+        // `pending`; the diff keeps the projection honest).
+        restored.extend(swept);
+        drop(inner);
+        for id in restored {
+            self.emit_diff(&id);
+        }
         report
     }
 }
@@ -1158,6 +1311,41 @@ mod tests {
             sturn: false,
             events: vec!["push".to_string()],
         }
+    }
+
+    #[test]
+    fn mutations_emit_ci_job_diffs() {
+        // T-079 — every index mutation broadcasts a `ci-job`
+        // `{"id","patch"}` frame the hub's diff_events claim projects.
+        let feed = EventFeed::new();
+        let mut rx = feed.subscribe();
+        let (p, _) = plane();
+        let p = p.with_feed(feed);
+
+        create(&p, "o/n", "abc1234");
+        let ev = rx.try_recv().unwrap();
+        assert_eq!(ev.kind, CI_JOB_KIND);
+        assert_eq!(ev.payload["id"], id_of("o/n", "abc1234", 1));
+        assert_eq!(ev.payload["patch"]["state"], "pending");
+
+        let id = id_of("o/n", "abc1234", 1);
+        p.dispatch_op(&id, "ci.claim", json!({"worker": "w1"}))
+            .unwrap();
+        let ev = rx.try_recv().unwrap();
+        assert_eq!(ev.payload["id"], id);
+        assert_eq!(ev.payload["patch"]["state"], "running");
+
+        // Terminal delete → tombstone patch.
+        p.dispatch_op(
+            &id,
+            "ci.complete",
+            json!({"worker": "w1", "fence": 1, "result": "success"}),
+        )
+        .unwrap();
+        let _ = rx.try_recv().unwrap(); // complete diff
+        p.delete_job(&id, false).unwrap();
+        let ev = rx.try_recv().unwrap();
+        assert_eq!(ev.payload["patch"]["deleted"], true);
     }
 
     #[test]
