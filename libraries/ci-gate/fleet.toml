@@ -1485,6 +1485,116 @@ secret_env = "BUPHA_WH_HANDL_LANG_PLAYGROUND"
 name = "handl-lang/workspace"
 dir = "/home/luis/GitHub/handl-lang/workspace"
 secret_env = "BUPHA_WH_HANDL_LANG_WORKSPACE"
+
+[[repo]]
+name = "handl-lang/bench"
+dir = "/home/luis/GitHub/handl-lang/bench.git"
+secret_env = "BUPHA_WH_HANDL_LANG_BENCH"
+
+[[repo]]
+name = "handl-lang/c"
+dir = "/home/luis/GitHub/handl-lang/c.git"
+secret_env = "BUPHA_WH_HANDL_LANG_C"
+
+[[repo]]
+name = "handl-lang/ext-codemod"
+dir = "/home/luis/GitHub/handl-lang/ext-codemod.git"
+secret_env = "BUPHA_WH_HANDL_LANG_EXT_CODEMOD"
+
+[[repo]]
+name = "handl-lang/kit-pipeline"
+dir = "/home/luis/GitHub/handl-lang/kit-pipeline.git"
+secret_env = "BUPHA_WH_HANDL_LANG_KIT_PIPELINE"
+
+[[repo]]
+name = "handl-lang/lib-cli-router"
+dir = "/home/luis/GitHub/handl-lang/lib-cli-router.git"
+secret_env = "BUPHA_WH_HANDL_LANG_LIB_CLI_ROUTER"
+
+[[repo]]
+name = "handl-lang/lib-codemod"
+dir = "/home/luis/GitHub/handl-lang/lib-codemod.git"
+secret_env = "BUPHA_WH_HANDL_LANG_LIB_CODEMOD"
+
+[[repo]]
+name = "handl-lang/lib-http-openapi"
+dir = "/home/luis/GitHub/handl-lang/lib-http-openapi.git"
+secret_env = "BUPHA_WH_HANDL_LANG_LIB_HTTP_OPENAPI"
+
+[[repo]]
+name = "handl-lang/lib-mri"
+dir = "/home/luis/GitHub/handl-lang/lib-mri.git"
+secret_env = "BUPHA_WH_HANDL_LANG_LIB_MRI"
+
+[[repo]]
+name = "handl-lang/lib-msg-router"
+dir = "/home/luis/GitHub/handl-lang/lib-msg-router.git"
+secret_env = "BUPHA_WH_HANDL_LANG_LIB_MSG_ROUTER"
+
+[[repo]]
+name = "handl-lang/lib-proc"
+dir = "/home/luis/GitHub/handl-lang/lib-proc.git"
+secret_env = "BUPHA_WH_HANDL_LANG_LIB_PROC"
+
+[[repo]]
+name = "handl-lang/lib-route"
+dir = "/home/luis/GitHub/handl-lang/lib-route.git"
+secret_env = "BUPHA_WH_HANDL_LANG_LIB_ROUTE"
+
+[[repo]]
+name = "handl-lang/project"
+dir = "/home/luis/GitHub/handl-lang/project.git"
+secret_env = "BUPHA_WH_HANDL_LANG_PROJECT"
+
+[[repo]]
+name = "handl-lang/tool-codegen"
+dir = "/home/luis/GitHub/handl-lang/tool-codegen.git"
+secret_env = "BUPHA_WH_HANDL_LANG_TOOL_CODEGEN"
+
+[[repo]]
+name = "handl-lang/tool-codegen-aten"
+dir = "/home/luis/GitHub/handl-lang/tool-codegen-aten.git"
+secret_env = "BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_ATEN"
+
+[[repo]]
+name = "handl-lang/tool-codegen-ffi"
+dir = "/home/luis/GitHub/handl-lang/tool-codegen-ffi"
+secret_env = "BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_FFI"
+
+[[repo]]
+name = "handl-lang/tool-codegen-onnx"
+dir = "/home/luis/GitHub/handl-lang/tool-codegen-onnx.git"
+secret_env = "BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_ONNX"
+
+[[repo]]
+name = "handl-lang/tool-codegen-openapi"
+dir = "/home/luis/GitHub/handl-lang/tool-codegen-openapi.git"
+secret_env = "BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_OPENAPI"
+
+[[repo]]
+name = "handl-lang/tool-codemod"
+dir = "/home/luis/GitHub/handl-lang/tool-codemod.git"
+secret_env = "BUPHA_WH_HANDL_LANG_TOOL_CODEMOD"
+
+[[repo]]
+name = "handl-lang/tool-compile-onnx"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-onnx"
+secret_env = "BUPHA_WH_HANDL_LANG_TOOL_COMPILE_ONNX"
+
+[[repo]]
+name = "handl-lang/tool-compile-python"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-python.git"
+secret_env = "BUPHA_WH_HANDL_LANG_TOOL_COMPILE_PYTHON"
+
+[[repo]]
+name = "handl-lang/tool-compile-tensor"
+dir = "/home/luis/GitHub/handl-lang/tool-compile-tensor.git"
+secret_env = "BUPHA_WH_HANDL_LANG_TOOL_COMPILE_TENSOR"
+
+[[repo]]
+name = "handl-lang/web"
+dir = "/home/luis/GitHub/handl-lang/web.git"
+secret_env = "BUPHA_WH_HANDL_LANG_WEB"
 [runner]
 kind = "shell"
 token_env = "BUPHA_TOKEN"

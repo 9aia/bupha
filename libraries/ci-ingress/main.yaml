@@ -238,6 +238,28 @@ capabilities:
     - BUPHA_WH_HANDL_LANG_LIB_MOCK
     - BUPHA_WH_HANDL_LANG_PLAYGROUND
     - BUPHA_WH_HANDL_LANG_WORKSPACE
+    - BUPHA_WH_HANDL_LANG_BENCH
+    - BUPHA_WH_HANDL_LANG_C
+    - BUPHA_WH_HANDL_LANG_EXT_CODEMOD
+    - BUPHA_WH_HANDL_LANG_KIT_PIPELINE
+    - BUPHA_WH_HANDL_LANG_LIB_CLI_ROUTER
+    - BUPHA_WH_HANDL_LANG_LIB_CODEMOD
+    - BUPHA_WH_HANDL_LANG_LIB_HTTP_OPENAPI
+    - BUPHA_WH_HANDL_LANG_LIB_MRI
+    - BUPHA_WH_HANDL_LANG_LIB_MSG_ROUTER
+    - BUPHA_WH_HANDL_LANG_LIB_PROC
+    - BUPHA_WH_HANDL_LANG_LIB_ROUTE
+    - BUPHA_WH_HANDL_LANG_PROJECT
+    - BUPHA_WH_HANDL_LANG_TOOL_CODEGEN
+    - BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_ATEN
+    - BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_FFI
+    - BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_ONNX
+    - BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_OPENAPI
+    - BUPHA_WH_HANDL_LANG_TOOL_CODEMOD
+    - BUPHA_WH_HANDL_LANG_TOOL_COMPILE_ONNX
+    - BUPHA_WH_HANDL_LANG_TOOL_COMPILE_PYTHON
+    - BUPHA_WH_HANDL_LANG_TOOL_COMPILE_TENSOR
+    - BUPHA_WH_HANDL_LANG_WEB
 nodes:
 # --- ingress: verified forge pushes + pull requests --------------------
 - id: ci.ingress.webhook
@@ -755,6 +777,50 @@ nodes:
       secret_env: BUPHA_WH_HANDL_LANG_PLAYGROUND
     - name: handl-lang/workspace
       secret_env: BUPHA_WH_HANDL_LANG_WORKSPACE
+    - name: handl-lang/bench
+      secret_env: BUPHA_WH_HANDL_LANG_BENCH
+    - name: handl-lang/c
+      secret_env: BUPHA_WH_HANDL_LANG_C
+    - name: handl-lang/ext-codemod
+      secret_env: BUPHA_WH_HANDL_LANG_EXT_CODEMOD
+    - name: handl-lang/kit-pipeline
+      secret_env: BUPHA_WH_HANDL_LANG_KIT_PIPELINE
+    - name: handl-lang/lib-cli-router
+      secret_env: BUPHA_WH_HANDL_LANG_LIB_CLI_ROUTER
+    - name: handl-lang/lib-codemod
+      secret_env: BUPHA_WH_HANDL_LANG_LIB_CODEMOD
+    - name: handl-lang/lib-http-openapi
+      secret_env: BUPHA_WH_HANDL_LANG_LIB_HTTP_OPENAPI
+    - name: handl-lang/lib-mri
+      secret_env: BUPHA_WH_HANDL_LANG_LIB_MRI
+    - name: handl-lang/lib-msg-router
+      secret_env: BUPHA_WH_HANDL_LANG_LIB_MSG_ROUTER
+    - name: handl-lang/lib-proc
+      secret_env: BUPHA_WH_HANDL_LANG_LIB_PROC
+    - name: handl-lang/lib-route
+      secret_env: BUPHA_WH_HANDL_LANG_LIB_ROUTE
+    - name: handl-lang/project
+      secret_env: BUPHA_WH_HANDL_LANG_PROJECT
+    - name: handl-lang/tool-codegen
+      secret_env: BUPHA_WH_HANDL_LANG_TOOL_CODEGEN
+    - name: handl-lang/tool-codegen-aten
+      secret_env: BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_ATEN
+    - name: handl-lang/tool-codegen-ffi
+      secret_env: BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_FFI
+    - name: handl-lang/tool-codegen-onnx
+      secret_env: BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_ONNX
+    - name: handl-lang/tool-codegen-openapi
+      secret_env: BUPHA_WH_HANDL_LANG_TOOL_CODEGEN_OPENAPI
+    - name: handl-lang/tool-codemod
+      secret_env: BUPHA_WH_HANDL_LANG_TOOL_CODEMOD
+    - name: handl-lang/tool-compile-onnx
+      secret_env: BUPHA_WH_HANDL_LANG_TOOL_COMPILE_ONNX
+    - name: handl-lang/tool-compile-python
+      secret_env: BUPHA_WH_HANDL_LANG_TOOL_COMPILE_PYTHON
+    - name: handl-lang/tool-compile-tensor
+      secret_env: BUPHA_WH_HANDL_LANG_TOOL_COMPILE_TENSOR
+    - name: handl-lang/web
+      secret_env: BUPHA_WH_HANDL_LANG_WEB
 - id: ci.route
   driver: shell
   on:
