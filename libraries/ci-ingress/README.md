@@ -119,6 +119,21 @@ plus the `config.queue`/`config.context` fallbacks. Repos needing a
 **fleet.toml** (`[[repo.jobs]]`, `queue`, `runs_on`, `retry`,
 `[status].context`) — one source of truth for plane and worker.
 
+**Ingress-side ref filter (I-014).** The webhook node's `push_refs`
+param (`refs/heads/main`, `refs/heads/master`, `refs/heads/docs`)
+drops push deliveries whose ref no fleet spec can accept *before* a
+`push` event exists — the driver answers `200 ignored: no-op
+event`. Without it every myco `project` ledger push, feature-branch
+push and tag produced a `ci-job` create the spec-armed plane 400s,
+and the hub outbox retried each rejection until the entry died.
+`push_refs` must cover every fleet `branch`/`[[repo.jobs]] branch`
+across the deployed bundles — the webhook can't read fleet.toml, so
+a new fleet branch or job lane on another ref needs its ref added
+to `main.yaml`'s `push_refs` (and `repos[]`/`capabilities.secrets`
+as usual). `pull_request` deliveries have no equivalent filter
+(the driver has no `base_ref` param); a PR targeting a non-fleet
+base branch can still produce a 400 → `http.failed`.
+
 `pull_request` deliveries land on the same key as pushes: the PR
 *head* sha runs, gated on the *base* branch — `ci.enqueue.pr`
 sends `ref: "refs/heads/<base_ref>"` + `event: "pull_request"`,
@@ -181,7 +196,8 @@ The raw-push catch-all still sees the same delivery and its create
 `http.failed` noise, not a misroute. To add a lane: declare
 `[[repo.jobs]]` in the owning bundle's fleet.toml, then copy the
 node with the lane's `push.<repo>.<branch>.**.*` pattern, `key`,
-and `ref`.
+and `ref` — and make sure the lane's branch is in the webhook
+node's `push_refs` (I-014) or its pushes never become events.
 
 ## Not covered yet (filed remainders)
 

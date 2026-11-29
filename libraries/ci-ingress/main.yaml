@@ -253,6 +253,27 @@ nodes:
     # ONE shared socket — these are ignored there (same as ci-gate).
     listen: 127.0.0.1:29173
     path: /hook
+    # Fleet push refs (I-014): the spec-armed plane 400s any create
+    # whose `ref` isn't the repo's fleet `branch`/`[[repo.jobs]]`
+    # branch, and the hub outbox retries the rejection until the
+    # entry dies — myco `project` ledger branches push constantly
+    # and nearly poisoned the outbox. `push_refs` drops non-fleet
+    # refs at the webhook itself (200 "ignored: no-op event", no
+    # `push` event is ever emitted). Keep in lockstep with the fleet
+    # `branch`/`[[repo.jobs]] branch` values across the deployed
+    # bundles (ci-gate fleet.toml + docs-deploy fleet.toml):
+    # `main` = every repo lane, `master` = 9aia/atta, `docs` = the
+    # `9aia/bupha:docs` job lane (ci.enqueue.job.* below). A new
+    # fleet branch or job lane needs its ref added here — the
+    # webhook can't read fleet.toml. Tags (`refs/tags/*`), feature
+    # branches and `project` ledger branches are intentionally
+    # absent. `pull_request` deliveries are NOT ref-filtered (the
+    # driver has no base_ref filter) — a PR targeting a non-fleet
+    # base can still 400 in ci.enqueue.pr; rare enough to leave.
+    push_refs:
+    - refs/heads/main
+    - refs/heads/master
+    - refs/heads/docs
     # Watched repos — keep in lockstep with the worker fleet's
     # [[repo]] set (bupha libraries/ci-gate/fleet.toml): a watched
     # repo with no fleet spec still enqueues (indexDoc defaults
